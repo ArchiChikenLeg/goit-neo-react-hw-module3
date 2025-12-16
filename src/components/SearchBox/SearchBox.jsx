@@ -1,19 +1,12 @@
-    import { useId } from "react";
-import { Formik, Form, Field } from "formik";
+import { useId } from "react";
 
-export default function SearchBox() {
+export default function SearchBox({input, setInput}) {
 
   const searchFieldId = useId();
 
-  const handleSubmit = (values, actions) => {
-    console.log(values);
-    actions.resetForm();
-  };
+  return <>
+    <label htmlFor={searchFieldId}>Find contacts by name: </label>
+    <input type="text" name="searchValue" id={searchFieldId} value={input} onChange={setInput}/>
+  </>
 
-    return <Formik initialValues={{}} onSubmit={handleSubmit}>
-        <Form>
-            <label htmlFor={searchFieldId}>Find contacts by name: </label>
-            <Field type="text" name="searchValue" id={searchFieldId}/>
-        </Form>
-    </Formik>
 }
